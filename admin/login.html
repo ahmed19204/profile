@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Login – Ahmed Hussien Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #030712;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Animated background */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(124, 58, 237, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(124, 58, 237, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+    }
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      z-index: 0;
+    }
+    .orb-1 { width: 400px; height: 400px; background: rgba(124,58,237,0.12); top: -100px; right: -100px; animation: float 8s ease-in-out infinite; }
+    .orb-2 { width: 300px; height: 300px; background: rgba(6,182,212,0.08); bottom: -100px; left: -100px; animation: float 10s ease-in-out infinite; animation-delay: -4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-20px) scale(1.05); }
+    }
+
+    /* Login Card */
+    .login-card {
+      position: relative;
+      z-index: 10;
+      background: rgba(17, 24, 39, 0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 2.5rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 25px 80px rgba(0,0,0,0.5);
+      animation: slideUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .login-logo {
+      font-size: 2.5rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #a78bfa, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .shield-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.2), rgba(6,182,212,0.1));
+      border: 1px solid rgba(124,58,237,0.3);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 1.75rem;
+      color: #a78bfa;
+    }
+
+    /* Form */
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1rem; }
+    .form-label { font-size: 0.875rem; font-weight: 500; color: rgba(255,255,255,0.7); }
+
+    .input-wrapper {
+      position: relative;
+    }
+    .input-icon {
+      position: absolute;
+      left: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: rgba(255,255,255,0.3);
+      font-size: 0.875rem;
+      z-index: 1;
+    }
+    .form-input {
+      width: 100%;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 0.875rem 1rem 0.875rem 2.75rem;
+      color: white;
+      font-size: 0.9rem;
+      font-family: inherit;
+      transition: all 0.3s ease;
+      outline: none;
+    }
+    .form-input::placeholder { color: rgba(255,255,255,0.2); }
+    .form-input:focus {
+      border-color: rgba(124,58,237,0.5);
+      background: rgba(124,58,237,0.05);
+      box-shadow: 0 0 0 3px rgba(124,58,237,0.1);
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 1rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.3);
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .toggle-password:hover { color: rgba(255,255,255,0.7); }
+
+    .btn-login {
+      width: 100%;
+      background: linear-gradient(135deg, #7c3aed, #06b6d4);
+      color: white;
+      padding: 0.875rem;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+    .btn-login::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #8b5cf6, #22d3ee);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .btn-login:hover::before { opacity: 1; }
+    .btn-login:hover { transform: translateY(-1px); box-shadow: 0 8px 25px rgba(124,58,237,0.4); }
+    .btn-login:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+    .btn-login span, .btn-login i { position: relative; z-index: 1; }
+
+    /* Error message */
+    .error-msg {
+      display: none;
+      background: rgba(239,68,68,0.1);
+      border: 1px solid rgba(239,68,68,0.2);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: #fca5a5;
+      font-size: 0.875rem;
+      margin-bottom: 1rem;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .error-msg.show { display: flex; }
+
+    /* Spinner */
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Demo hint */
+    .demo-hint {
+      background: rgba(124,58,237,0.1);
+      border: 1px solid rgba(124,58,237,0.2);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      margin-top: 1.5rem;
+    }
+    .demo-hint strong { color: #a78bfa; }
+
+    /* Back link */
+    .back-link {
+      position: fixed;
+      top: 1.5rem;
+      left: 1.5rem;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      font-size: 0.875rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: white; }
+
+    /* Config notice */
+    .config-notice {
+      background: rgba(245,158,11,0.1);
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+      display: none;
+    }
+    .config-notice.show { display: block; }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <!-- Back Button -->
+  <a href="../index.html" class="back-link">
+    <i class="fas fa-arrow-left"></i>
+    <span>Back to Portfolio</span>
+  </a>
+
+  <!-- Login Card -->
+  <div class="login-card">
+    <!-- Header -->
+    <div class="shield-icon">
+      <i class="fas fa-shield-halved"></i>
+    </div>
+    <div class="login-logo">AH.</div>
+    <p class="text-center text-gray-400 text-sm mb-8">Admin Dashboard Login</p>
+
+    <!-- Config Notice -->
+    <div class="config-notice" id="config-notice" style="display:none;">
+      <i class="fas fa-exclamation-triangle text-yellow-400 me-2"></i>
+      <strong class="text-yellow-400">Setup Required:</strong> Configure Firebase credentials in admin.js to enable authentication.
+    </div>
+
+    <!-- Error Message -->
+    <div class="error-msg" id="error-msg">
+      <i class="fas fa-exclamation-circle text-red-400"></i>
+      <span id="error-text">Invalid email or password.</span>
+    </div>
+
+    <!-- Login Form -->
+    <form id="login-form">
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <div class="input-wrapper">
+          <i class="fas fa-envelope input-icon"></i>
+          <input type="email" id="login-email" class="form-input" placeholder="admin@example.com" value="cardahmed853@gmail.com" required autocomplete="email"/>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrapper">
+          <i class="fas fa-lock input-icon"></i>
+          <input type="password" id="login-password" class="form-input" placeholder="••••••••" required autocomplete="current-password"/>
+          <button type="button" class="toggle-password" id="toggle-pwd">
+            <i class="fas fa-eye" id="pwd-icon"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mb-6">
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" id="remember-me" class="accent-violet-500 w-4 h-4"/>
+          <span class="text-sm text-gray-400">Remember me</span>
+        </label>
+      </div>
+
+      <button type="submit" class="btn-login" id="login-btn">
+        <i class="fas fa-sign-in-alt me-2"></i>
+        <span id="login-btn-text">Sign In</span>
+      </button>
+    </form>
+
+    <!-- Demo Hint (hidden - Firebase configured) -->
+    <div class="demo-hint mt-4" style="display:none;">
+      <div class="flex items-start gap-2">
+        <i class="fas fa-info-circle text-violet-400 mt-0.5 flex-shrink-0"></i>
+        <div>
+          <div class="mb-1"><strong>To enable login:</strong></div>
+          <div>1. Configure Firebase in <strong>admin/admin.js</strong></div>
+          <div>2. Create a user in Firebase Authentication</div>
+          <div>3. Use your Firebase credentials to log in</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp, getApps } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+
+    // ── Firebase Config ──
+    // Replace with your actual Firebase project configuration
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCCpJHGk0iPaaxTM6rS7bmc-Ec3aTJ75ao",
+      authDomain: "profile-ef548.firebaseapp.com",
+      projectId: "profile-ef548",
+      storageBucket: "profile-ef548.firebasestorage.app",
+      messagingSenderId: "739444838318",
+      appId: "1:739444838318:web:b827470b4eb7a65903c23f",
+      measurementId: "G-BV7F7N4PBL"
+    };
+
+    const isConfigured = true; // Firebase credentials are configured
+
+    let auth = null;
+
+    if (isConfigured) {
+      try {
+        const apps = getApps();
+        const app = apps.length > 0 ? apps[0] : initializeApp(FIREBASE_CONFIG);
+        auth = getAuth(app);
+
+        // Auto-redirect if already logged in
+        onAuthStateChanged(auth, (user) => {
+          if (user) window.location.href = 'dashboard.html';
+        });
+      } catch (e) {
+        console.log('Firebase init error:', e.message);
+      }
+    } else {
+      document.getElementById('config-notice').classList.add('show');
+    }
+
+    // ── DOM Elements ──
+    const form = document.getElementById('login-form');
+    const emailInput = document.getElementById('login-email');
+    const passwordInput = document.getElementById('login-password');
+    const loginBtn = document.getElementById('login-btn');
+    const loginBtnText = document.getElementById('login-btn-text');
+    const errorMsg = document.getElementById('error-msg');
+    const errorText = document.getElementById('error-text');
+    const togglePwd = document.getElementById('toggle-pwd');
+    const pwdIcon = document.getElementById('pwd-icon');
+
+    // Toggle Password Visibility
+    togglePwd.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      pwdIcon.className = isPassword ? 'fas fa-eye-slash' : 'fas fa-eye';
+    });
+
+    // Login Form Submit
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const email = emailInput.value.trim();
+      const password = passwordInput.value;
+
+      if (!email || !password) {
+        showError('Please fill in all fields.');
+        return;
+      }
+
+      setLoading(true);
+
+      if (!isConfigured) {
+        // Demo mode: redirect with demo flag
+        setTimeout(() => {
+          setLoading(false);
+          sessionStorage.setItem('adminDemo', 'true');
+          sessionStorage.setItem('adminEmail', email);
+          window.location.href = 'dashboard.html';
+        }, 1200);
+        return;
+      }
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        // onAuthStateChanged will handle redirect
+      } catch (err) {
+        setLoading(false);
+        let msg = 'Login failed. Please try again.';
+        if (err.code === 'auth/user-not-found') msg = 'No account found with this email.';
+        else if (err.code === 'auth/wrong-password') msg = 'Incorrect password.';
+        else if (err.code === 'auth/invalid-email') msg = 'Invalid email address.';
+        else if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Please try later.';
+        else if (err.code === 'auth/network-request-failed') msg = 'Network error. Check your connection.';
+        showError(msg);
+      }
+    });
+
+    function setLoading(loading) {
+      loginBtn.disabled = loading;
+      loginBtnText.textContent = loading ? 'Signing in...' : 'Sign In';
+      loginBtn.innerHTML = loading
+        ? `<span class="spinner"></span><span id="login-btn-text" class="ms-2">Signing in...</span>`
+        : `<i class="fas fa-sign-in-alt me-2"></i><span id="login-btn-text">Sign In</span>`;
+    }
+
+    function showError(msg) {
+      errorText.textContent = msg;
+      errorMsg.classList.add('show');
+    }
+
+    function hideError() {
+      errorMsg.classList.remove('show');
+    }
+  </script>
+</body>
+</html>

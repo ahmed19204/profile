@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ahmed Hussien Attia – Frontend Developer</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css"/>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Cairo:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <!-- Firebase SDKs -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    window._firebaseApp = initializeApp(window._firebaseConfig || {
+      apiKey: "demo-key",
+      authDomain: "demo.firebaseapp.com",
+      projectId: "demo-project",
+      storageBucket: "demo.appspot.com",
+      messagingSenderId: "000000000",
+      appId: "1:000:web:000"
+    });
+    window._firestore = getFirestore(window._firebaseApp);
+    window._firebaseReady = true;
+    document.dispatchEvent(new Event('firebaseReady'));
+  </script>
+</head>
+<body class="bg-gray-950 text-white font-inter">
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="#home" class="logo-text text-2xl font-bold bg-gradient-to-r from-violet-400 to-cyan-400 bg-clip-text text-transparent">
+      AH<span class="text-white">.</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <ul class="hidden md:flex items-center gap-1" id="nav-links">
+      <li><a href="#home" class="nav-link" data-i18n="nav.home">Home</a></li>
+      <li><a href="#about" class="nav-link" data-i18n="nav.about">About</a></li>
+      <li><a href="#education" class="nav-link" data-i18n="nav.education">Education</a></li>
+      <li><a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#projects" class="nav-link" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Contact</a></li>
+    </ul>
+
+    <!-- Right Controls -->
+    <div class="flex items-center gap-3">
+      <!-- Language Switcher -->
+      <div class="lang-switcher flex items-center gap-1 bg-white/5 border border-white/10 rounded-full px-3 py-1.5">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <span class="text-white/30 text-xs">|</span>
+        <button class="lang-btn" data-lang="ar">AR</button>
+        <span class="text-white/30 text-xs">|</span>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+
+      <!-- Admin Link -->
+      <a href="admin/login.html" class="hidden md:flex items-center gap-2 text-sm text-white/40 hover:text-violet-400 transition-colors">
+        <i class="fas fa-shield-halved text-xs"></i>
+        <span data-i18n="nav.admin">Admin</span>
+      </a>
+
+      <!-- Mobile Hamburger -->
+      <button id="menu-toggle" class="md:hidden text-white/70 hover:text-white text-xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div id="mobile-menu" class="mobile-menu-closed md:hidden bg-gray-900/95 backdrop-blur-xl border-t border-white/10 overflow-hidden">
+    <ul class="flex flex-col px-6 py-4 gap-2">
+      <li><a href="#home" class="mobile-nav-link" data-i18n="nav.home">Home</a></li>
+      <li><a href="#about" class="mobile-nav-link" data-i18n="nav.about">About</a></li>
+      <li><a href="#education" class="mobile-nav-link" data-i18n="nav.education">Education</a></li>
+      <li><a href="#skills" class="mobile-nav-link" data-i18n="nav.skills">Skills</a></li>
+      <li><a href="#projects" class="mobile-nav-link" data-i18n="nav.projects">Projects</a></li>
+      <li><a href="#contact" class="mobile-nav-link" data-i18n="nav.contact">Contact</a></li>
+      <li><a href="admin/login.html" class="mobile-nav-link text-violet-400">Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section id="home" class="hero-section min-h-screen flex items-center relative overflow-hidden pt-20">
+  <!-- Animated Background -->
+  <div class="hero-bg-grid absolute inset-0"></div>
+  <div class="hero-orb orb-1 absolute"></div>
+  <div class="hero-orb orb-2 absolute"></div>
+  <div class="hero-orb orb-3 absolute"></div>
+
+  <div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+    <div class="flex flex-col lg:flex-row items-center justify-between gap-12">
+      <!-- Text Content -->
+      <div class="hero-content flex-1 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 bg-violet-500/10 border border-violet-500/20 rounded-full px-4 py-2 mb-6 fade-in-up" style="animation-delay:0.1s">
+          <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+          <span class="text-sm text-violet-300" data-i18n="hero.available">Available for opportunities</span>
+        </div>
+
+        <h1 class="hero-title text-5xl md:text-6xl lg:text-7xl font-extrabold leading-tight mb-4 fade-in-up" style="animation-delay:0.2s">
+          <span class="text-white" data-i18n="hero.greeting">Hi, I'm</span><br/>
+          <span class="gradient-text" id="hero-name">Ahmed Hussien</span>
+        </h1>
+
+        <div class="text-2xl md:text-3xl font-semibold text-gray-300 mb-6 fade-in-up" style="animation-delay:0.3s">
+          <span data-i18n="hero.iam">I am a </span>
+          <span class="typed-text gradient-text" id="hero-title">Frontend Developer</span>
+        </div>
+
+        <p class="text-gray-400 text-lg max-w-lg mb-8 leading-relaxed fade-in-up" id="hero-description" style="animation-delay:0.4s" data-i18n="hero.description">
+          Computer Science student interested in programming, web development and building modern digital platforms.
+        </p>
+
+        <div class="flex flex-wrap gap-4 justify-center lg:justify-start fade-in-up" style="animation-delay:0.5s">
+          <a href="#projects" class="btn-primary">
+            <span data-i18n="hero.viewWork">View My Work</span>
+            <i class="fas fa-arrow-right ms-2"></i>
+          </a>
+          <a href="#contact" class="btn-secondary">
+            <span data-i18n="hero.contact">Get In Touch</span>
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4 mt-8 justify-center lg:justify-start fade-in-up" style="animation-delay:0.6s">
+          <a href="https://github.com/ahmed19204" target="_blank" class="social-icon-btn" title="GitHub">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="mailto:cardahmed853@gmail.com" class="social-icon-btn" title="Email">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <a href="tel:+79960122980" class="social-icon-btn" title="Phone">
+            <i class="fas fa-phone"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile Image -->
+      <div class="hero-image-wrapper flex-shrink-0 fade-in-right" style="animation-delay:0.4s">
+        <div class="profile-image-container relative">
+          <div class="profile-ring-1 absolute inset-0 rounded-full border-2 border-violet-500/30 animate-spin-slow"></div>
+          <div class="profile-ring-2 absolute -inset-4 rounded-full border border-cyan-500/20 animate-spin-reverse"></div>
+          <div class="profile-ring-3 absolute -inset-8 rounded-full border border-violet-500/10 animate-spin-slow"></div>
+          <div class="profile-image-inner relative z-10 w-64 h-64 md:w-80 md:h-80 rounded-full overflow-hidden border-4 border-violet-500/50 shadow-2xl shadow-violet-500/20">
+            <img id="profile-img" src="/photo_5_2025-10-15_05-34-07.jpg" alt="Ahmed Hussien Attia" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-105 hover:scale-110"/>
+            <div class="profile-img-overlay absolute inset-0 bg-gradient-to-t from-violet-900/40 to-transparent"></div>
+          </div>
+          <!-- Floating badges -->
+          <div class="float-badge badge-top absolute -top-2 -right-2 bg-gradient-to-r from-violet-600 to-violet-700 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-violet-500/40 animate-float">
+            <i class="fas fa-code me-1"></i>Frontend Dev
+          </div>
+          <div class="float-badge badge-bottom absolute -bottom-2 -left-2 bg-gradient-to-r from-cyan-600 to-cyan-700 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg shadow-cyan-500/40 animate-float-delay">
+            <i class="fas fa-graduation-cap me-1"></i>CS Student
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+    <span class="text-xs text-white/30" data-i18n="hero.scroll">Scroll Down</span>
+    <i class="fas fa-chevron-down text-white/30"></i>
+  </div>
+</section>
+
+<!-- ═══════════════════ ABOUT ═══════════════════ -->
+<section id="about" class="section-padding relative overflow-hidden">
+  <div class="section-bg-glow absolute top-0 left-1/4 w-96 h-96 bg-violet-600/5 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-16 reveal-on-scroll">
+      <span class="section-tag" data-i18n="about.tag">Get To Know Me</span>
+      <h2 class="section-title" data-i18n="about.title">About <span class="gradient-text">Me</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <!-- Image Side -->
+      <div class="about-image reveal-on-scroll">
+        <div class="relative">
+          <div class="about-img-card rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
+            <img id="about-img" src="/photo_5_2025-10-15_05-34-07.jpg" alt="Ahmed" class="w-full object-cover grayscale hover:grayscale-0 transition-all duration-700"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-gray-950/80 via-transparent to-transparent"></div>
+          </div>
+          <!-- Stats cards -->
+          <div class="stats-card absolute -bottom-6 -right-6 bg-gray-900/90 backdrop-blur-xl border border-white/10 rounded-2xl p-4 shadow-xl">
+            <div class="grid grid-cols-2 gap-4">
+              <div class="stat-item text-center">
+                <div class="text-2xl font-bold gradient-text" id="projects-count">5+</div>
+                <div class="text-xs text-gray-400" data-i18n="about.projects">Projects</div>
+              </div>
+              <div class="stat-item text-center">
+                <div class="text-2xl font-bold gradient-text">CS</div>
+                <div class="text-xs text-gray-400" data-i18n="about.field">Field</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Side -->
+      <div class="about-content reveal-on-scroll">
+        <h3 class="text-2xl font-bold text-white mb-4" data-i18n="about.heading">
+          Computer Science Student & Frontend Developer
+        </h3>
+        <p class="text-gray-400 leading-relaxed mb-6" id="about-text" data-i18n="about.description">
+          Computer Science student interested in programming, web development and building modern digital platforms.
+        </p>
+
+        <div class="about-info-grid grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+          <div class="info-item flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/10 hover:border-violet-500/30 transition-colors">
+            <div class="info-icon w-10 h-10 bg-violet-500/20 rounded-lg flex items-center justify-center">
+              <i class="fas fa-user text-violet-400"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500" data-i18n="about.nameLabel">Name</div>
+              <div class="text-sm font-medium text-white" id="info-name">Ahmed Hussien</div>
+            </div>
+          </div>
+          <div class="info-item flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/10 hover:border-violet-500/30 transition-colors">
+            <div class="info-icon w-10 h-10 bg-cyan-500/20 rounded-lg flex items-center justify-center">
+              <i class="fas fa-envelope text-cyan-400"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500" data-i18n="about.emailLabel">Email</div>
+              <div class="text-sm font-medium text-white" id="info-email">cardahmed853@gmail.com</div>
+            </div>
+          </div>
+          <div class="info-item flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/10 hover:border-violet-500/30 transition-colors">
+            <div class="info-icon w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center">
+              <i class="fas fa-phone text-green-400"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500" data-i18n="about.phoneLabel">Phone</div>
+              <div class="text-sm font-medium text-white" id="info-phone">+7 996 012-29-80</div>
+            </div>
+          </div>
+          <div class="info-item flex items-center gap-3 bg-white/5 rounded-xl p-4 border border-white/10 hover:border-violet-500/30 transition-colors">
+            <div class="info-icon w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center">
+              <i class="fas fa-map-marker-alt text-orange-400"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500" data-i18n="about.locationLabel">Location</div>
+              <div class="text-sm font-medium text-white" data-i18n="about.location">Nizhni Novgorod, Russia</div>
+            </div>
+          </div>
+        </div>
+
+        <a href="#contact" class="btn-primary inline-flex items-center gap-2">
+          <span data-i18n="about.hire">Hire Me</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ EDUCATION ═══════════════════ -->
+<section id="education" class="section-padding bg-gray-900/30 relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-16 reveal-on-scroll">
+      <span class="section-tag" data-i18n="edu.tag">My Background</span>
+      <h2 class="section-title" data-i18n="edu.title">Education & <span class="gradient-text">Training</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="max-w-3xl mx-auto">
+      <div class="timeline">
+        <!-- Education Item 1 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white" data-i18n="edu.degree">Bachelor of Computer Science</h3>
+                <div class="text-violet-400 font-medium" data-i18n="edu.university">Lobachevsky State University of Nizhni Novgorod</div>
+              </div>
+              <span class="edu-badge" data-i18n="edu.status">In Progress</span>
+            </div>
+            <p class="text-gray-400 text-sm" data-i18n="edu.desc">
+              Studying Computer Science with focus on software development, algorithms, and web technologies.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="skill-tag" data-i18n="edu.tag1">Algorithms</span>
+              <span class="skill-tag" data-i18n="edu.tag2">Web Dev</span>
+              <span class="skill-tag" data-i18n="edu.tag3">Programming</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Item 2 -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="flex items-start justify-between gap-4 mb-3">
+              <div>
+                <h3 class="text-lg font-bold text-white" data-i18n="edu.frontend">Frontend Development</h3>
+                <div class="text-cyan-400 font-medium" data-i18n="edu.selfStudy">Self Study & Online Courses</div>
+              </div>
+              <span class="edu-badge cyan" data-i18n="edu.continuous">Continuous</span>
+            </div>
+            <p class="text-gray-400 text-sm" data-i18n="edu.frontendDesc">
+              Learning HTML, CSS, JavaScript, Tailwind CSS, and Firebase through hands-on projects.
+            </p>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <span class="skill-tag">HTML/CSS</span>
+              <span class="skill-tag">JavaScript</span>
+              <span class="skill-tag">Firebase</span>
+              <span class="skill-tag">Tailwind</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ SKILLS ═══════════════════ -->
+<section id="skills" class="section-padding relative overflow-hidden">
+  <div class="section-bg-glow absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-600/5 rounded-full blur-3xl"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-16 reveal-on-scroll">
+      <span class="section-tag" data-i18n="skills.tag">What I Know</span>
+      <h2 class="section-title" data-i18n="skills.title">My <span class="gradient-text">Skills</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div id="skills-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+      <!-- Skills will be loaded dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ PROJECTS ═══════════════════ -->
+<section id="projects" class="section-padding bg-gray-900/30 relative">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-16 reveal-on-scroll">
+      <span class="section-tag" data-i18n="projects.tag">My Work</span>
+      <h2 class="section-title" data-i18n="projects.title">Featured <span class="gradient-text">Projects</span></h2>
+      <div class="section-divider"></div>
+      <p class="text-gray-400 max-w-xl mx-auto mt-4" data-i18n="projects.subtitle">
+        Here are some of my recent projects. Each one was built to solve a real problem.
+      </p>
+    </div>
+
+    <div id="projects-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Projects will be loaded dynamically -->
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ CONTACT ═══════════════════ -->
+<section id="contact" class="section-padding relative overflow-hidden">
+  <div class="hero-orb orb-1 absolute -bottom-20 right-0 opacity-30"></div>
+
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="section-header text-center mb-16 reveal-on-scroll">
+      <span class="section-tag" data-i18n="contact.tag">Get In Touch</span>
+      <h2 class="section-title" data-i18n="contact.title">Contact <span class="gradient-text">Me</span></h2>
+      <div class="section-divider"></div>
+    </div>
+
+    <div class="grid lg:grid-cols-2 gap-12 max-w-5xl mx-auto">
+      <!-- Contact Info -->
+      <div class="reveal-on-scroll">
+        <h3 class="text-2xl font-bold text-white mb-6" data-i18n="contact.letsTalk">Let's talk</h3>
+        <p class="text-gray-400 mb-8 leading-relaxed" data-i18n="contact.description">
+          Feel free to reach out for collaborations or just a friendly hello.
+        </p>
+
+        <div class="space-y-4" id="contact-info">
+          <a href="mailto:cardahmed853@gmail.com" class="contact-card flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-4 hover:border-violet-500/30 transition-all group">
+            <div class="w-12 h-12 bg-violet-500/20 rounded-xl flex items-center justify-center group-hover:bg-violet-500/30 transition-colors">
+              <i class="fas fa-envelope text-violet-400 text-lg"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500 mb-0.5" data-i18n="contact.email">Email</div>
+              <div class="text-white font-medium" id="contact-email">cardahmed853@gmail.com</div>
+            </div>
+            <i class="fas fa-external-link-alt text-gray-600 ms-auto group-hover:text-violet-400 transition-colors"></i>
+          </a>
+
+          <a href="tel:+79960122980" class="contact-card flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-4 hover:border-cyan-500/30 transition-all group">
+            <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center group-hover:bg-cyan-500/30 transition-colors">
+              <i class="fas fa-phone text-cyan-400 text-lg"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500 mb-0.5" data-i18n="contact.phone">Phone</div>
+              <div class="text-white font-medium" id="contact-phone">+7 996 012-29-80</div>
+            </div>
+            <i class="fas fa-external-link-alt text-gray-600 ms-auto group-hover:text-cyan-400 transition-colors"></i>
+          </a>
+
+          <a href="https://github.com/ahmed19204" target="_blank" class="contact-card flex items-center gap-4 bg-white/5 border border-white/10 rounded-xl p-4 hover:border-green-500/30 transition-all group">
+            <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center group-hover:bg-green-500/30 transition-colors">
+              <i class="fab fa-github text-green-400 text-lg"></i>
+            </div>
+            <div>
+              <div class="text-xs text-gray-500 mb-0.5">GitHub</div>
+              <div class="text-white font-medium" id="contact-github">github.com/ahmed19204</div>
+            </div>
+            <i class="fas fa-external-link-alt text-gray-600 ms-auto group-hover:text-green-400 transition-colors"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="reveal-on-scroll">
+        <form id="contact-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label" data-i18n="contact.form.name">Name</label>
+              <input type="text" class="form-input" placeholder="Your name" data-i18n-placeholder="contact.form.namePlaceholder" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" data-i18n="contact.form.email">Email</label>
+              <input type="email" class="form-input" placeholder="your@email.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.form.subject">Subject</label>
+            <input type="text" class="form-input" placeholder="Subject" data-i18n-placeholder="contact.form.subjectPlaceholder" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" data-i18n="contact.form.message">Message</label>
+            <textarea rows="5" class="form-input form-textarea" placeholder="Your message..." data-i18n-placeholder="contact.form.messagePlaceholder" required></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full justify-center">
+            <i class="fas fa-paper-plane me-2"></i>
+            <span data-i18n="contact.form.send">Send Message</span>
+          </button>
+        </form>
+
+        <!-- Success Toast -->
+        <div id="form-success" class="hidden mt-4 p-4 bg-green-500/10 border border-green-500/20 rounded-xl text-green-400 text-sm flex items-center gap-2">
+          <i class="fas fa-check-circle"></i>
+          <span data-i18n="contact.form.success">Message sent successfully!</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FOOTER ═══════════════════ -->
+<footer class="footer-section border-t border-white/10 py-10">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <div class="text-2xl font-bold gradient-text mb-1">Ahmed Hussien Attia</div>
+        <div class="text-gray-500 text-sm" data-i18n="footer.title">Frontend Developer · CS Student</div>
+      </div>
+
+      <ul class="flex flex-wrap justify-center gap-4">
+        <li><a href="#home" class="footer-link" data-i18n="nav.home">Home</a></li>
+        <li><a href="#about" class="footer-link" data-i18n="nav.about">About</a></li>
+        <li><a href="#skills" class="footer-link" data-i18n="nav.skills">Skills</a></li>
+        <li><a href="#projects" class="footer-link" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#contact" class="footer-link" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/ahmed19204" target="_blank" class="social-icon-btn small">
+          <i class="fab fa-github"></i>
+        </a>
+        <a href="mailto:cardahmed853@gmail.com" class="social-icon-btn small">
+          <i class="fas fa-envelope"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-white/5 text-center text-gray-600 text-sm">
+      <span data-i18n="footer.copy">© 2024 Ahmed Hussien Attia. All rights reserved.</span>
+      <span class="mx-2">·</span>
+      <span data-i18n="footer.built">Built with</span> <i class="fas fa-heart text-violet-400 mx-1"></i> <span data-i18n="footer.using">using HTML, CSS, JS & Firebase</span>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js" type="module"></script>
+</body>
+</html>
